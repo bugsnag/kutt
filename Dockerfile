@@ -8,7 +8,8 @@ WORKDIR /usr/src/app
 
 # Installing dependencies
 COPY package*.json yarn.lock .yarnrc.yml ./
-RUN yarn install && yarn cache clean
+COPY .yarn/releases ./.yarn/releases
+RUN yarn install --immutable && yarn cache clean
 
 # Copying source files
 COPY . .
