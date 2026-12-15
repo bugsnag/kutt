@@ -99,7 +99,7 @@
   },
   "resolutions": {
     "browserslist": "4.28.7",
-    "tar": "7.5.21",
+    "tar": "^8.0.2",
     "ip-address": "10.7.5",
     "proxy-addr": "^2.0.8",
     "follow-redirects": "^1.16.2",
