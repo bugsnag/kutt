@@ -56,13 +56,13 @@ _Contributions and bug reports are welcome._
 
 ### Manual
 
-You need to have [Node.js](https://nodejs.org/), [PostgreSQL](https://www.postgresql.org/) and [Redis](https://redis.io/) installed.
+You need to have [Node.js](https://nodejs.org/) 22.22.2 or later in the 22.x line, 24.15 or later in the 24.x line, or 26+, [Yarn](https://yarnpkg.com/), [PostgreSQL](https://www.postgresql.org/) and [Redis](https://redis.io/) installed. Yarn 1.22 or later works: it hands off to the Yarn 4 release in `.yarn/releases`. Use Yarn rather than npm, because the security pins in the `resolutions` field of `package.json` only apply with Yarn.
 
 1. Clone this repository or [download the latest zip](https://github.com/thedevs-network/kutt/releases).
 2. Copy `.example.env` to `.env` and fill it properly ([see below](#configuration)).
-3. Install dependencies: `npm install`.
-4. Run for development: `npm run dev`.
-5. Run for production: `npm run build` then `npm start`.
+3. Install dependencies: `yarn install`.
+4. Run for development: `yarn dev`.
+5. Run for production: `yarn build` then `yarn start`.
 
 ### Docker
 

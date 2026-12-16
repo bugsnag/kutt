@@ -8,7 +8,7 @@
     "docker:build": "docker build -t kutt .",
     "docker:run": "docker run -p 3000:3000 --env-file .env -d kutt:latest",
     "dev": "yarn run migrate && cross-env NODE_ENV=development nodemon server/server.ts",
-    "build": "rimraf production-server && tsc --project tsconfig.json && copyfiles -f \"server/mail/*.html\" production-server/mail",
+    "build": "rimraf production-server && tsc --project tsconfig.json && node -e \"const fs=require('fs');fs.mkdirSync('production-server/mail',{recursive:true});for(const f of fs.readdirSync('server/mail'))if(f.endsWith('.html'))fs.copyFileSync('server/mail/'+f,'production-server/mail/'+f)\"",
     "start": "yarn run migrate && cross-env NODE_ENV=production node production-server/server.js",
     "migrate": "knex migrate:latest --env production",
     "migrate:make": "knex migrate:make --env production",
@@ -86,7 +86,6 @@
     "@types/signale": "^1.4.7",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
-    "copyfiles": "^2.4.1",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-prettier": "^5.5.4",
@@ -99,7 +98,7 @@
   },
   "resolutions": {
     "browserslist": "4.28.7",
-    "tar": "7.5.21",
+    "tar": "^8.0.2",
     "ip-address": "10.7.5",
     "proxy-addr": "^2.0.8",
     "follow-redirects": "^1.16.2",
@@ -108,7 +107,7 @@
     "lodash": "4.18.0",
     "moment": "2.31.0",
     "picomatch": "4.0.4",
-    "fast-xml-parser": "^5.5.7",
+    "fast-xml-parser": "^5.12.1",
     "qs": "^6.16.1",
     "js-yaml": "4.3.2",
     "flatted": "^3.4.2",
@@ -117,6 +116,13 @@
     "minimatch@npm:^9.0.4": "^11.0.1",
     "minimatch@npm:^10.1.1": "^11.0.1",
     "jsonwebtoken": "9.0.3",
-    "undici": "8.12.2"
+    "undici": "8.12.2",
+    "cross-spawn": "^7.1.0",
+    "rimraf@npm:2.5.2 - 2.7.1": "^6.1.5",
+    "rimraf@npm:^3.0.2": "^6.1.5",
+    "test-exclude@npm:^6.0.0": "^7.0.1",
+    "glob@npm:^10.3.10": "^15.0.5",
+    "glob@npm:^10.4.1": "^15.0.5",
+    "glob@npm:^13.0.0": "^15.0.5"
   }
 }
